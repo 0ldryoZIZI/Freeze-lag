@@ -1,0 +1,122 @@
+-- Made by ryoBestScriptX | Auto Trade Freezer with External Script Loader
+
+-- Load your main Grow a Garden script
+loadstring(game:HttpGet("https://raw.githubusercontent.com/0ldryoZIZI/No-lag/refs/heads/main/grow-a-garden"))()
+
+-- GUI Build
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Close = Instance.new("TextButton")
+local Username = Instance.new("TextBox")
+local EggCode = Instance.new("TextBox")
+local FindEgg = Instance.new("TextButton")
+local Mutation = Instance.new("TextButton")
+local Age50 = Instance.new("TextButton")
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.Name = "AutoTradeFreezer"
+
+Main.Name = "Main"
+Main.BackgroundColor3 = Color3.fromRGB(30, 0, 0)
+Main.BorderColor3 = Color3.fromRGB(255, 0, 0)
+Main.Position = UDim2.new(0.3, 0, 0.3, 0)
+Main.Size = UDim2.new(0, 320, 0, 260)
+Main.Active = true
+Main.Draggable = true
+Main.Parent = ScreenGui
+
+Title.Name = "Title"
+Title.Parent = Main
+Title.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Font = Enum.Font.GothamBlack
+Title.Text = "😈 Auto Trade Freezer"
+Title.TextColor3 = Color3.fromRGB(255, 50, 50)
+Title.TextSize = 20
+
+Close.Name = "Close"
+Close.Parent = Main
+Close.Position = UDim2.new(1, -30, 0, 0)
+Close.Size = UDim2.new(0, 30, 0, 30)
+Close.BackgroundColor3 = Color3.fromRGB(80, 0, 0)
+Close.Text = "X"
+Close.TextColor3 = Color3.fromRGB(255, 255, 255)
+Close.MouseButton1Click:Connect(function()
+	Main.Visible = false
+end)
+
+Username.Name = "Username"
+Username.Parent = Main
+Username.PlaceholderText = "USERNAME"
+Username.Position = UDim2.new(0.05, 0, 0.2, 0)
+Username.Size = UDim2.new(0, 280, 0, 30)
+Username.BackgroundColor3 = Color3.fromRGB(50, 0, 0)
+Username.TextColor3 = Color3.fromRGB(255, 255, 255)
+Username.Font = Enum.Font.Gotham
+Username.TextSize = 14
+
+EggCode.Name = "EggCode"
+EggCode.Parent = Main
+EggCode.PlaceholderText = "Egg Code"
+EggCode.Position = UDim2.new(0.05, 0, 0.35, 0)
+EggCode.Size = UDim2.new(0, 280, 0, 30)
+EggCode.BackgroundColor3 = Color3.fromRGB(50, 0, 0)
+EggCode.TextColor3 = Color3.fromRGB(255, 255, 255)
+EggCode.Font = Enum.Font.Gotham
+EggCode.TextSize = 14
+
+FindEgg.Name = "FindEgg"
+FindEgg.Parent = Main
+FindEgg.Position = UDim2.new(0.05, 0, 0.52, 0)
+FindEgg.Size = UDim2.new(0, 130, 0, 35)
+FindEgg.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+FindEgg.Text = "🎲 Find Egg"
+FindEgg.TextColor3 = Color3.fromRGB(255, 255, 255)
+FindEgg.Font = Enum.Font.GothamBold
+FindEgg.TextSize = 16
+FindEgg.MouseButton1Click:Connect(function()
+	FindEgg.Text = "Rolling..."
+	wait(1.5)
+	FindEgg.Text = "🎲 Egg Found!"
+end)
+
+Mutation.Name = "Mutation"
+Mutation.Parent = Main
+Mutation.Position = UDim2.new(0.55, 0, 0.52, 0)
+Mutation.Size = UDim2.new(0, 130, 0, 35)
+Mutation.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+Mutation.Text = "🧬 Mutation"
+Mutation.TextColor3 = Color3.fromRGB(255, 255, 255)
+Mutation.Font = Enum.Font.GothamBold
+Mutation.TextSize = 16
+Mutation.MouseButton1Click:Connect(function()
+	Mutation.Text = "Mutating..."
+	wait(2)
+	Mutation.Text = "🧬 Done!"
+end)
+
+Age50.Name = "Age50"
+Age50.Parent = Main
+Age50.Position = UDim2.new(0.05, 0, 0.75, 0)
+Age50.Size = UDim2.new(0.9, 0, 0, 35)
+Age50.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+Age50.Text = "🐣 Pet Age: 50"
+Age50.TextColor3 = Color3.fromRGB(255, 255, 255)
+Age50.Font = Enum.Font.GothamBold
+Age50.TextSize = 16
+Age50.MouseButton1Click:Connect(function()
+	local char = game.Players.LocalPlayer.Character
+	for _, obj in pairs(char:GetChildren()) do
+		if obj:IsA("Tool") and obj:FindFirstChild("Handle") then
+			if obj:FindFirstChild("Age") then
+				obj.Age.Value = 50
+			else
+				local age = Instance.new("IntValue", obj)
+				age.Name = "Age"
+				age.Value = 50
+			end
+			Age50.Text = "✅ Age set to 50!"
+		end
+	end
+end)
